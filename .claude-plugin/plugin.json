@@ -1,0 +1,13 @@
+{
+  "name": "app-dev-skills",
+  "description": "Skills for building and shipping Flutter apps: App Store update popup, App Store Connect release kit, nearby two-device versus over Wi-Fi/Bluetooth.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kinak",
+    "url": "https://github.com/mrsoo"
+  },
+  "homepage": "https://github.com/mrsoo/app-dev-skills",
+  "repository": "https://github.com/mrsoo/app-dev-skills",
+  "keywords": ["flutter", "ios", "app-store", "release", "update", "multiplayer", "bluetooth", "wifi", "skills"],
+  "skills": "./skills/"
+}

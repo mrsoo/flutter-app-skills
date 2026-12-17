@@ -1,0 +1,8 @@
+  "updateTitle": "<App> {version} is out",
+  "@updateTitle": {"placeholders": {"version": {"type": "String"}}},
+  "updateIntro": "You have version {version}. What's new:",
+  "@updateIntro": {"placeholders": {"version": {"type": "String"}}},
+  "updateLater": "Later",
+  "updateNow": "Update",
+  "settingsUpdateAvailable": "Version {version} is out · Update",
+  "@settingsUpdateAvailable": {"placeholders": {"version": {"type": "String"}}}

@@ -1,0 +1,96 @@
+name: one_blade
+description: "One Blade: one-handed ink stickman sword duel"
+publish_to: 'none'
+version: 1.0.0+4
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.38.2
+  flutter_soloud: ^5.2.2
+  shared_preferences: ^2.5.6
+  bonsoir: ^7.1.6
+  # đấu giao hữu qua Bluetooth khi không có Wi-Fi: cả vai central lẫn peripheral (ghim bản: đã đối chiếu API ở Task 1)
+  bluetooth_low_energy: 6.2.1
+  path_provider: ^2.1.6
+  archive: ^4.6.0
+  crypto: ^3.0.8
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  url_launcher_platform_interface: ^2.3.2
+  plugin_platform_interface: ^2.1.8
+  pointycastle: ^4.0.0
+
+dependency_overrides:
+  # bluetooth_low_energy_linux 6.2.1 đòi bluez ^0.8.2 (dbus 0.7), bonsoir_linux 7.1.1 đòi dbus 0.8: hai gói Linux chặn
+  # nhau. bluez 0.9.0 chỉ nâng dbus lên 0.8 (CHANGELOG), API giữ nguyên; app không dựng Linux nên không ảnh hưởng.
+  bluez: 0.9.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Tiếng đòn, sinh bằng tool/gen_sfx.py.
+    - assets/audio/
+    # Vân bút khô, đầu ensō và kiếm của người que, Codex vẽ; nguồn ở art/codex/.
+    - assets/ink/
+    - assets/gear/
+    - assets/world/
+    - assets/world/icons/
+    - assets/world/crests/
+    - assets/world/tally/
+    - assets/world/story/
+    - assets/moves/
+    - assets/music/
+    # Vật dụng trên cầu theo vùng, Codex vẽ; nguồn ở art/props/.
+    - assets/props/
+    # Khung nút, thẻ, biển tên, icon và tranh cảnh của giao diện, Codex vẽ; nguồn ở art/codex/.
+    - assets/ui/
+    # Cảnh trận: trời, núi, cầu, đèn đá, lửa, Codex vẽ (phiên II); nguồn ở art/scene_session2/.
+    - assets/scene/
+    # Cảnh đêm (trời, trăng, mây, núi, rừng trúc, cầu dưới trăng), Codex vẽ; nguồn ở art/night/.
+    - assets/scene/night/
+    # Mực trúng đòn: giọt, vệt văng, vệt nổ, sương, vết đọng, Codex vẽ; nguồn ở art/codex/fx/.
+    - assets/fx/
+    # Chữ trong trận (HIT, ĐỠ, RÚT KIẾM!, dấu THẮNG / BẠI), Codex vẽ; nguồn ở art/codex/words/.
+    - assets/words/
+    # Giấy phép OFL của các phông, hiện trong trang giấy phép mã nguồn mở (màn Ghi công)
+    - assets/fonts/CormorantGaramond-OFL.txt
+    - assets/fonts/OFL-BeVietnamPro.txt
+    - assets/fonts/OFL-Alegreya.txt
+    - assets/fonts/Brand/OFL-NotoSans.txt
+    - assets/fonts/Brand/OFL-NotoSansEgyptianHieroglyphs.txt
+  fonts:
+    # Chữ tiêu đề: tên trận, chữ bật lên khi trúng đòn.
+    - family: Cormorant
+      fonts:
+        - asset: assets/fonts/CormorantGaramond.ttf
+    # Chữ giao diện (người dùng 2026-11-03): Alegreya có chân, chữ thường cao, đủ dấu tiếng Việt (Google Fonts, OFL).
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya.ttf
+        - asset: assets/fonts/Alegreya-Italic.ttf
+          style: italic
+    # Chữ giao diện cũ, nay chỉ còn bảng đo hiệu năng của nút DEV.
+    - family: BeVietnamPro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+        - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700
+    # Chữ ký tác giả 𓆩Kɪɴᴀᴋ𓆪 (màn Ghi công): bản cắt gọn Noto Sans (chữ hoa nhỏ) và Noto Sans Egyptian
+    # Hieroglyphs (𓆩 𓆪), giấy phép OFL kèm cùng thư mục.
+    - family: BrandLatin
+      fonts:
+        - asset: assets/fonts/Brand/BrandLatin.ttf
+    - family: BrandGlyphs
+      fonts:
+        - asset: assets/fonts/Brand/BrandGlyphs.ttf
