@@ -1,5 +1,5 @@
 {
-  "name": "app-dev-skills",
+  "name": "flutter-app-skills",
   "owner": {
     "name": "Kinak",
     "url": "https://github.com/mrsoo"
@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "app-dev-skills",
+      "name": "flutter-app-skills",
       "source": "./",
       "description": "App Store update popup, App Store Connect release kit, nearby two-device versus over Wi-Fi/Bluetooth.",
       "version": "1.0.0",
